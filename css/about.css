@@ -94,12 +94,38 @@ body::before {
   margin-top: var(--space-xl);
 }
 
+/* сітка фото: кожне фото має свою «зону» (grid-area),
+   а grid-template-areas малює, де яка зона стоїть.
+   Два концерти — посередині один над одним, постери — по краях на дві висоти,
+   знизу — диплом і фото з показу */
 .bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 200px;
+  grid-template-rows: 200px 200px 280px;
+  grid-template-areas:
+    "licoris concert concert sprya"
+    "licoris myrc    myrc    sprya"
+    "prolog  prolog  spryam  spryam";
   gap: var(--space-s);
   margin-top: var(--space-xl);
+}
+.bento__licoris {
+  grid-area: licoris;
+}
+.bento__sprya {
+  grid-area: sprya;
+}
+.bento__concert {
+  grid-area: concert;
+}
+.bento__myrc {
+  grid-area: myrc;
+}
+.bento__prolog {
+  grid-area: prolog;
+}
+.bento__spryam {
+  grid-area: spryam;
 }
 .bento figure {
   position: relative;
@@ -131,12 +157,6 @@ body::before {
 .bento figure:hover figcaption,
 .bento figure:focus-within figcaption {
   opacity: 1;
-}
-.bento__tall {
-  grid-row: span 2;
-}
-.bento__wide {
-  grid-column: span 2;
 }
 
 /* розмитий кадр — заповнює екран за відео на телефоні */
@@ -181,27 +201,13 @@ body::before {
      під ними концерт на всю ширину, далі диплом і фото з показу */
   .bento {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 120px 120px 200px 150px;
+    grid-template-rows: 120px 120px 200px 200px 150px;
     grid-template-areas:
       "licoris sprya"
       "licoris sprya"
       "concert concert"
+      "myrc myrc"
       "prolog spryam";
-  }
-  .bento__licoris {
-    grid-area: licoris;
-  }
-  .bento__sprya {
-    grid-area: sprya;
-  }
-  .bento__concert {
-    grid-area: concert;
-  }
-  .bento__prolog {
-    grid-area: prolog;
-  }
-  .bento__spryam {
-    grid-area: spryam;
   }
   /* на телефоні hover немає — підписи видно завжди */
   .bento figcaption {
